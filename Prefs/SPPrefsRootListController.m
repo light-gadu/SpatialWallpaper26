@@ -69,7 +69,7 @@
     PSSpecifier *dlSpec = [self specifierForID:@"DOWNLOAD_MODEL_BTN"];
     if (dlSpec) {
         NSString *dlLabel = hasModel
-            ? @"Re-download AI Depth Model (44 MB)"
+            ? @"Step 1: AI Depth Model — Done ✓"
             : @"Step 1: Download AI Depth Model (44 MB)";
         [dlSpec setProperty:dlLabel forKey:@"label"];
         [self reloadSpecifier:dlSpec animated:NO];
