@@ -41,7 +41,19 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Wallpaper &amp; AI Depth</string>
+			<string>Quick Setup (Steps 1 → 3)</string>
+			<key>footerText</key>
+			<string>Works out of the box using built-in Portrait/Vision depth. For exact 1:1 iOS 26 3D depth on ANY photo or illustration (iOS 16+), tap Step 1 once to download the compiled Depth Anything V2 CoreML model (~44 MB). Then pick a wallpaper (Step 2) and tap Apply in the Live 3D Preview (Step 3).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>downloadAIModel:</string>
+			<key>id</key>
+			<string>DOWNLOAD_MODEL_BTN</string>
+			<key>label</key>
+			<string>Step 1: Download AI Depth Model (44 MB)</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -49,7 +61,7 @@
 			<key>action</key>
 			<string>pickWallpaper:</string>
 			<key>label</key>
-			<string>Pick Wallpaper &amp; Generate 3D</string>
+			<string>Step 2: Pick Wallpaper &amp; Generate 3D</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -57,7 +69,7 @@
 			<key>action</key>
 			<string>openLivePreview:</string>
 			<key>label</key>
-			<string>Live 3D Preview</string>
+			<string>Step 3: Live 3D Preview &amp; Apply</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -401,7 +413,7 @@
 			<key>label</key>
 			<string>Maintenance</string>
 			<key>footerText</key>
-			<string>SpatialWallpaper26 v0.1 by Light Gadu</string>
+			<string>SpatialWallpaper26 v0.1.1 by Light Gadu</string>
 		</dict>
 		<dict>
 			<key>cell</key>

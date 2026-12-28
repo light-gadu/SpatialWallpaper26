@@ -1,6 +1,6 @@
 Package: com.light.spatialwallpaper26
 Name: SpatialWallpaper26
-Version: 0.1
+Version: 0.1.1
 Architecture: iphoneos-arm64
 Description: Port of iOS 26 Spatial Scene 3D parallax Lock Screen wallpaper for rootless iOS 15/16. Powered by Metal ray-marched Parallax Occlusion Mapping, CoreMotion gyro tracking, live GPU Clock Depth cutout, and Depth Anything V2 CoreML (with Vision fallback).
 Maintainer: Light Gadu

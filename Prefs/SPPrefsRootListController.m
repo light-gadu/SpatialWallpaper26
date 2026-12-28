@@ -1,5 +1,6 @@
 #import "SPPrefsRootListController.h"
 #import "SPPreviewViewController.h"
+#import "SPModelDownloader.h"
 #import "../Shared/SPConfig.h"
 #import "../Shared/SPDepthGenerator.h"
 #import <PhotosUI/PhotosUI.h>
@@ -54,15 +55,24 @@
     NSString *modelText;
     if (hasModel) {
         double mb = (double)[SPConfig coreMLModelSizeBytes] / (1024.0 * 1024.0);
-        modelText = [NSString stringWithFormat:@"Installed (%.1f MB)", mb];
+        modelText = [NSString stringWithFormat:@"AI Model: Installed (%.1f MB)", mb];
     } else {
-        modelText = @"Missing (Vision fallback active)";
+        modelText = @"AI Model: Not downloaded (Vision fallback active)";
     }
 
     PSSpecifier *modelSpec = [self specifierForID:@"MODEL_STATUS"];
     if (modelSpec) {
         [modelSpec setProperty:modelText forKey:@"label"];
         [self reloadSpecifier:modelSpec animated:NO];
+    }
+
+    PSSpecifier *dlSpec = [self specifierForID:@"DOWNLOAD_MODEL_BTN"];
+    if (dlSpec) {
+        NSString *dlLabel = hasModel
+            ? @"Re-download AI Depth Model (44 MB)"
+            : @"Step 1: Download AI Depth Model (44 MB)";
+        [dlSpec setProperty:dlLabel forKey:@"label"];
+        [self reloadSpecifier:dlSpec animated:NO];
     }
 
     NSString *lastEngine = [SPConfig stringForKey:kSPKeyLastEngineUsed inPrefs:prefs];
@@ -78,7 +88,55 @@
 
 #pragma mark - Actions
 
+- (void)downloadAIModel:(PSSpecifier *)specifier {
+    if ([SPModelDownloader sharedDownloader].isDownloading) return;
+
+    NSString *title = [SPConfig hasCoreMLModel] ? @"Re-download AI Model?" : @"Download AI Depth Model";
+    NSString *msg = @"Downloads the compiled Depth Anything V2 Small (CoreML 6, iOS 16+) model (~44 MB) from GitHub Releases for 1:1 iOS 26 3D depth on any 2D photo.\n\nWi-Fi recommended.";
+    UIAlertController *confirm = [UIAlertController alertControllerWithTitle:title
+                                                                     message:msg
+                                                              preferredStyle:UIAlertControllerStyleAlert];
+    [confirm addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [confirm addAction:[UIAlertAction actionWithTitle:@"Download" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        [self startModelDownload];
+    }]];
+    [self presentViewController:confirm animated:YES completion:nil];
+}
+
+- (void)startModelDownload {
+    [self showProgressAlertWithTitle:@"Downloading AI Model..." message:@"Connecting to GitHub..." cancellable:YES];
+    [[SPModelDownloader sharedDownloader] downloadAndInstallWithProgress:^(float p, NSString *status) {
+        self.progressBar.progress = p;
+        self.progressAlert.message = [NSString stringWithFormat:@"%@\n", status];
+    } completion:^(BOOL success, NSString *message) {
+        [self hideProgressAlertThen:^{
+            [self refreshStatusLabels];
+            [self showAlert:(success ? @"Model Ready" : @"Download Failed") message:message];
+        }];
+    }];
+}
+
 - (void)pickWallpaper:(PSSpecifier *)specifier {
+    NSDictionary *prefs = [SPConfig loadPreferences];
+    NSString *backend = [SPConfig stringForKey:kSPKeyPreferredBackend inPrefs:prefs];
+    if (![SPConfig hasCoreMLModel] && ![backend isEqualToString:@"vision"]) {
+        UIAlertController *prompt = [UIAlertController alertControllerWithTitle:@"AI Model Not Downloaded"
+                                                                        message:@"SpatialWallpaper26 works right away using built-in Portrait/Vision depth, or you can download the optional Depth Anything V2 AI model (~44 MB) for full 1:1 iOS 26 3D quality on any photo."
+                                                                 preferredStyle:UIAlertControllerStyleAlert];
+        [prompt addAction:[UIAlertAction actionWithTitle:@"Download AI Model (44 MB)" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [self startModelDownload];
+        }]];
+        [prompt addAction:[UIAlertAction actionWithTitle:@"Continue with Vision" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            [self presentWallpaperPicker];
+        }]];
+        [prompt addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        [self presentViewController:prompt animated:YES completion:nil];
+        return;
+    }
+    [self presentWallpaperPicker];
+}
+
+- (void)presentWallpaperPicker {
     if (@available(iOS 14.0, *)) {
         PHPickerConfiguration *cfg = [[PHPickerConfiguration alloc] init];
         cfg.selectionLimit = 1;
@@ -202,19 +260,31 @@
 }
 
 - (void)showProgressAlertWithTitle:(NSString *)title message:(NSString *)message {
+    [self showProgressAlertWithTitle:title message:message cancellable:NO];
+}
+
+- (void)showProgressAlertWithTitle:(NSString *)title message:(NSString *)message cancellable:(BOOL)cancellable {
     dispatch_async(dispatch_get_main_queue(), ^{
         if (self.progressAlert) [self.progressAlert dismissViewControllerAnimated:NO completion:nil];
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
                                                                        message:[NSString stringWithFormat:@"%@\n", message]
                                                                 preferredStyle:UIAlertControllerStyleAlert];
+        if (cancellable) {
+            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+                [[SPModelDownloader sharedDownloader] cancelDownload];
+                self.progressAlert = nil;
+                self.progressBar = nil;
+            }]];
+        }
         UIProgressView *bar = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
         bar.translatesAutoresizingMaskIntoConstraints = NO;
         bar.progress = 0.05f;
         [alert.view addSubview:bar];
+        CGFloat bottomInset = cancellable ? -54 : -18;
         [NSLayoutConstraint activateConstraints:@[
             [bar.leadingAnchor constraintEqualToAnchor:alert.view.leadingAnchor constant:20],
             [bar.trailingAnchor constraintEqualToAnchor:alert.view.trailingAnchor constant:-20],
-            [bar.bottomAnchor constraintEqualToAnchor:alert.view.bottomAnchor constant:-18]
+            [bar.bottomAnchor constraintEqualToAnchor:alert.view.bottomAnchor constant:bottomInset]
         ]];
         self.progressAlert = alert;
         self.progressBar = bar;

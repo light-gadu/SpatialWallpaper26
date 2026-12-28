@@ -25,11 +25,19 @@ A port of the **iOS 26 Spatial Scene 3D parallax Lock Screen wallpaper** to **Do
   - Shared `SPMotionHub` singleton keeps foreground & background layers locked 1:1 with zero phase lag.
   - Auto-pauses when unlocked (keeping Notification Center clean for `liquidass` unless enabled), screen off, passcode keypad visible, or Low Power Mode.
 
-## CoreML Model Setup (Optional, Recommended)
+## Quick Setup (Steps 1 → 3)
 
-The `.deb` stays tiny (`~101 KB`) by not bundling the AI weights. Without the model, `SpatialWallpaper26` automatically uses built-in Portrait depth / Vision fallback.
+`SpatialWallpaper26` keeps the `.deb` tiny (`~105 KB`) by not bundling the AI weights inside the package.
 
-To enable full **Depth Anything V2 Small** AI depth on iOS 16+:
+- **Works out of the box:** Built-in **Portrait `AVDepthData`** & **Vision** depth works immediately with zero downloads.
+- **Full 1:1 iOS 26 AI quality on ANY photo/illustration (iOS 16+):**
+  1. Open **Settings → SpatialWallpaper26** and tap **Step 1: Download AI Depth Model (44 MB)** once (downloads directly from [GitHub Releases](https://github.com/light-gadu/SpatialWallpaper26/releases/tag/models-v1) — no Mac needed!).
+  2. Tap **Step 2: Pick Wallpaper & Generate 3D** and choose any image.
+  3. Adjust **3D Strength**, **Clock Cutout Threshold**, and **Depth Map** in **Step 3: Live 3D Preview & Apply**, then tap **Apply to Lock Screen**.
+
+### Manual CoreML Setup (Optional)
+
+If you prefer installing the model manually over SSH/Filza:
 1. Download `DepthAnything_v2_Small_518x518_Box.mlpackage` from [LloydAI/DepthAnything_v2-Small-CoreML](https://huggingface.co/LloydAI/DepthAnything_v2-Small-CoreML) (Apache-2.0, `specificationVersion: 7` / iOS 16.0 native).
 2. Compile it on macOS with Xcode:
    ```bash
