@@ -10,6 +10,8 @@ A port of the **iOS 26 Spatial Scene 3D parallax Lock Screen wallpaper** to **Do
   <img src="assets/demo.gif" alt="SpatialWallpaper26 Demo" width="300" />
   <br>
   <a href="assets/demo.mp4">Watch 60fps demo video (MP4, 4.8 MB)</a>
+  <br>
+  <sub><em>Note: The Liquid Glass clock shown in the demo is from the <a href="https://github.com/winaviation-tweaks/liquidass">LiquidAss</a> tweak and is not included in SpatialWallpaper26.</em></sub>
 </p>
 
 ## Disclaimer
