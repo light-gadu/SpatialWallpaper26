@@ -9,7 +9,7 @@ A port of the **iOS 26 Spatial Scene 3D parallax Lock Screen wallpaper** to **Do
 <p align="center">
   <img src="assets/demo.gif" alt="SpatialWallpaper26 Demo" width="300" />
   <br>
-  <a href="assets/demo.mp4">Watch full HD demo video (MP4, 1.3 MB)</a>
+  <a href="assets/demo.mp4">Watch 60fps demo video (MP4, 4.8 MB)</a>
 </p>
 
 ## Disclaimer
