@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>SpatialWallpaper26 — Lock Screen 3D Scene</string>
+			<key>footerText</key>
+			<string>Port of iOS 26 Spatial Scene parallax wallpaper using Metal ray-marched Parallax Occlusion Mapping and Depth Anything V2 CoreML (iOS 16 native) with Vision fallback.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>Enabled</string>
+			<key>label</key>
+			<string>Enable SpatialWallpaper26</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>ApplyInNC</string>
+			<key>label</key>
+			<string>Also Show in Notification Center</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Wallpaper &amp; AI Depth</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>pickWallpaper:</string>
+			<key>label</key>
+			<string>Pick Wallpaper &amp; Generate 3D</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>openLivePreview:</string>
+			<key>label</key>
+			<string>Live 3D Preview</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSStaticTextCell</string>
+			<key>id</key>
+			<string>WALLPAPER_STATUS</string>
+			<key>label</key>
+			<string>Checking wallpaper...</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSStaticTextCell</string>
+			<key>id</key>
+			<string>MODEL_STATUS</string>
+			<key>label</key>
+			<string>Checking AI model...</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>testCoreMLModel:</string>
+			<key>label</key>
+			<string>Verify CoreML AI Model</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<string>auto</string>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>PreferredBackend</string>
+			<key>label</key>
+			<string>Depth Engine</string>
+			<key>validTitles</key>
+			<array>
+				<string>Auto (CoreML AI → Vision)</string>
+				<string>CoreML AI Only</string>
+				<string>Vision Only (Fast)</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<string>auto</string>
+				<string>coreml</string>
+				<string>vision</string>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>rebuildDepthMap:</string>
+			<key>label</key>
+			<string>Rebuild Depth Map</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Clock Depth Effect</string>
+			<key>footerText</key>
+			<string>Places foreground subjects in front of the Lock Screen clock. Lower threshold = more image overlaps the clock; higher threshold = only closest foreground overlaps.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>ClockDepthEnabled</string>
+			<key>label</key>
+			<string>Enable Clock Depth</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.58</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>DepthMaskThreshold</string>
+			<key>max</key>
+			<real>0.88</real>
+			<key>min</key>
+			<real>0.25</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.09</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>DepthMaskSoftness</string>
+			<key>max</key>
+			<real>0.24</real>
+			<key>min</key>
+			<real>0.02</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>3D Parallax Strength</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>1.15</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>Strength</string>
+			<key>max</key>
+			<real>2.4</real>
+			<key>min</key>
+			<real>0.2</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Tilt Sensitivity</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>1.0</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>TiltSensitivity</string>
+			<key>max</key>
+			<real>2.0</real>
+			<key>min</key>
+			<real>0.3</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Overscan Zoom</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>1.10</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>OverscanZoom</string>
+			<key>max</key>
+			<real>1.24</real>
+			<key>min</key>
+			<real>1.04</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Focal Plane (0 = Back, 1 = Front)</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.38</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>FocusPlane</string>
+			<key>max</key>
+			<real>1.0</real>
+			<key>min</key>
+			<real>0.0</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Perspective Tilt</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.45</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>PerspectiveTilt</string>
+			<key>max</key>
+			<real>1.0</real>
+			<key>min</key>
+			<real>0.0</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Motion Smoothing</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.14</real>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>SmoothingAlpha</string>
+			<key>max</key>
+			<real>0.35</real>
+			<key>min</key>
+			<real>0.04</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Optics &amp; Orientation</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>ParallaxLighting</string>
+			<key>label</key>
+			<string>Atmospheric Depth Lighting</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>EdgeSmoothing</string>
+			<key>label</key>
+			<string>Smooth Depth Edges</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>AutoRecenter</string>
+			<key>label</key>
+			<string>Auto-Recenter Neutral Pose</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>InvertX</string>
+			<key>label</key>
+			<string>Invert Horizontal Tilt</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>InvertY</string>
+			<key>label</key>
+			<string>Invert Vertical Tilt</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>InvertDepth</string>
+			<key>label</key>
+			<string>Invert Depth Map</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.light.spatialwallpaper26</string>
+			<key>key</key>
+			<string>PauseInLowPowerMode</string>
+			<key>label</key>
+			<string>Pause in Low Power Mode</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Maintenance</string>
+			<key>footerText</key>
+			<string>SpatialWallpaper26 v0.1 by Light Gadu</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>clearWallpaper:</string>
+			<key>label</key>
+			<string>Clear Cached Wallpaper</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>resetSettings:</string>
+			<key>label</key>
+			<string>Reset Settings to Defaults</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>SpatialWallpaper26</string>
+</dict>
+</plist>
