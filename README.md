@@ -4,6 +4,14 @@ A port of the **iOS 26 Spatial Scene 3D parallax Lock Screen wallpaper** to **Do
 
 > **Sileo Repo:** `https://light-gadu.github.io/` (Package ID: `com.light.spatialwallpaper26`, Author: `Light Gadu`)
 
+## Demo
+
+<p align="center">
+  <img src="assets/demo.gif" alt="SpatialWallpaper26 Demo" width="300" />
+  <br>
+  <a href="assets/demo.mp4">Watch full HD demo video (MP4, 1.3 MB)</a>
+</p>
+
 ## Disclaimer
 
 > **Use at your own risk.** This project was **vibe coded** (built iteratively with AI assistance) as a personal jailbreak tweak. It hooks private SpringBoard/CoverSheet APIs, runs an on-device CoreML helper binary, and is provided **"as is"** without any warranty. Always know how to boot without tweak injection in Dopamine before installing.
